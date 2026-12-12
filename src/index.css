@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #ffffff;
+  --paper-alt: #f5f5f2;
+  --ink: #0a0a0a;
+  --ink-muted: #404040;
+  --html: #ff5722;
+  --css: #2370e8;
+  --js: #f5c400;
+  --mint: #22c98a;
+
+  --header-h: 64px;
+  --rule: 1px solid var(--ink);
+  --rule-strong: 2px solid var(--ink);
+  --shadow-offset: 4px 4px 0 var(--ink);
+  --shadow-offset-lg: 6px 6px 0 var(--ink);
+  --shadow-offset-inv: 4px 4px 0 var(--paper);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+html {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  background-color: var(--paper);
+  color: var(--ink);
+  scroll-padding-top: 84px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-on {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html.menu-open {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  padding-top: var(--header-h);
+  background-color: var(--paper);
+  color: var(--ink);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Neo-Brutalist architectural grid & surfaces */
+.tw-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+@media (min-width: 768px) {
+  .tw-container {
+    padding-inline: 24px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .tw-container {
+    padding-inline: 32px;
+  }
+}
+
+.tw-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(10, 10, 10, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 10, 10, 0.055) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.tw-grid-bg-ink {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Tactile Neo-Brutalist controls */
+.nb-box {
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow-offset);
+}
+
+.nb-box-lg {
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow-offset-lg);
+}
+
+.nb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow-offset);
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.nb-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.nb-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.nb-btn-inv {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px solid var(--paper);
+  box-shadow: var(--shadow-offset-inv);
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.nb-btn-inv:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--paper);
+}
+
+.nb-btn-inv:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--paper);
+}
+
+/* Crisp focus outlines */
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+[data-surface="ink"] :focus-visible {
+  outline-color: var(--paper);
+}
+
+/* Stepped underline animation from reference */
+.tw-u-anim {
+  position: relative;
+}
+
+.tw-u-anim::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 160ms steps(5);
+}
+
+.tw-u-anim:hover::after,
+.tw-u-anim:focus-visible::after {
+  transform: scaleX(1);
+}
