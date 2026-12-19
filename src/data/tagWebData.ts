@@ -36,7 +36,7 @@ export interface SandboxPreset {
   js: string;
 }
 
-export const TAG_WEB_URL = 'https://tag-web.is-cool.dev';
+export const TAG_WEB_URL = 'https://app-tagweb.vercel.app';
 
 export const NAV_LINKS = [
   { label: 'Technologies', href: '#technologies' },
