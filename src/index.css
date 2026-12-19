@@ -335,3 +335,9 @@ body {
 #top svg g:has(rect[fill="#FFFFFF"]) text[fill="#0A0A0A"] {
   fill: var(--dev-text);
 }
+
+
+/* Keep the mobile drawer's dividers visible against its dark surface. */
+.fixed.inset-0 [class*="border-[#0A0A0A]"]:not(button):not(.nb-btn) {
+  border-color: var(--dev-border) !important;
+}
