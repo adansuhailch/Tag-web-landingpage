@@ -202,3 +202,136 @@ body {
 .tw-u-anim:focus-visible::after {
   transform: scaleX(1);
 }
+
+
+/* ---------------------------------------------------------
+   Tag Web — Dark Developer Theme
+   Color-only overrides: typography, layout, spacing, controls,
+   and component behavior remain unchanged.
+   --------------------------------------------------------- */
+:root {
+  --dev-bg: #080c16;
+  --dev-surface: #0d1524;
+  --dev-surface-alt: #111d2e;
+  --dev-text: #e6edf3;
+  --dev-muted: #a8b5c7;
+  --dev-muted-strong: #94a3b8;
+  --dev-border: #2a3b53;
+  --dev-cyan: #64ffda;
+}
+
+html,
+body {
+  background-color: var(--dev-bg);
+  color: var(--dev-text);
+}
+
+/* Main page canvas and the formerly white section surfaces */
+.min-h-screen.flex.flex-col[class~="bg-white"] {
+  background-color: var(--dev-bg) !important;
+  color: var(--dev-text) !important;
+}
+
+[data-surface="paper"] {
+  background-color: var(--dev-bg);
+  color: var(--dev-text);
+}
+
+/* Subtle technical grid on dark surfaces */
+.tw-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(100, 255, 218, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(100, 255, 218, 0.055) 1px, transparent 1px);
+}
+
+/* Convert neutral white/off-white panels while excluding every button
+   and the sandbox iframe so their existing appearance is preserved. */
+[class~="bg-white"]:not(button):not(.nb-btn):not(iframe) {
+  background-color: var(--dev-surface) !important;
+  border-color: var(--dev-border);
+}
+
+[class~="bg-[#F5F5F2]"]:not(button):not(.nb-btn):not(iframe) {
+  background-color: var(--dev-surface-alt) !important;
+}
+
+[class~="bg-[#0A0A0A]"]:not(button):not(.nb-btn) {
+  background-color: #050a12 !important;
+}
+
+/* Readable foreground colors on paper and ink sections.
+   Bright HTML/JavaScript accent surfaces retain their dark lettering. */
+[data-surface="paper"] [class~="text-[#0A0A0A]"]:not(button):not(.nb-btn):not([class~="bg-[#F5C400]"]):not([class~="bg-[#FF6B35]"]),
+[data-surface="ink"] [class~="text-[#0A0A0A]"]:not(button):not(.nb-btn):not([class~="bg-[#F5C400]"]):not([class~="bg-[#FF6B35]"]) {
+  color: var(--dev-text) !important;
+}
+
+[data-surface] [class~="text-[#262626]"]:not(button):not(.nb-btn) {
+  color: var(--dev-muted) !important;
+}
+
+[data-surface] [class~="text-[#404040]"]:not(button):not(.nb-btn) {
+  color: var(--dev-muted-strong) !important;
+}
+
+/* The mobile navigation drawer sits outside the section wrappers. */
+.fixed.inset-0.bg-white {
+  background-color: var(--dev-surface) !important;
+  color: var(--dev-text) !important;
+  border-color: var(--dev-border) !important;
+}
+
+.fixed.inset-0 [class~="text-[#404040]"]:not(button):not(.nb-btn) {
+  color: var(--dev-muted-strong) !important;
+}
+
+/* Neutral structural rules become muted blue-gray instead of black. */
+[data-surface="paper"][class*="border-[#0A0A0A]"],
+[data-surface="ink"][class*="border-[#0A0A0A]"],
+[data-surface] [class*="border-[#0A0A0A]"]:not(button):not(.nb-btn) {
+  border-color: var(--dev-border) !important;
+}
+
+[data-surface] [class*="divide-[#0A0A0A]"] {
+  --tw-divide-color: var(--dev-border) !important;
+}
+
+/* Keep the existing hard-edged neo-brutalist card geometry,
+   replacing only its surface border and shadow colors. */
+.nb-box {
+  border-color: var(--dev-border);
+  box-shadow: 4px 4px 0 #10243b;
+}
+
+.nb-box-lg {
+  border-color: var(--dev-border);
+  box-shadow: 6px 6px 0 rgba(100, 255, 218, 0.1);
+}
+
+/* Preserve dark text on the original warm HTML and JS accent panels. */
+[class~="bg-[#FF6B35]"]:not(button):not(.nb-btn),
+[class~="bg-[#F5C400]"]:not(button):not(.nb-btn) {
+  color: #0a0a0a;
+}
+
+/* Retint the hero's neutral SVG architecture for the dark canvas.
+   Technology accent fills (HTML orange, CSS blue, JS yellow) are unchanged. */
+#top svg rect[fill="#F5F5F2"],
+#top svg rect[fill="#FFFFFF"] {
+  fill: #111d2e;
+}
+
+#top svg rect[stroke="#0A0A0A"],
+#top svg polygon[stroke="#0A0A0A"],
+#top svg line[stroke="#0A0A0A"] {
+  stroke: #476079;
+}
+
+#top svg rect[fill="#0A0A0A"] {
+  fill: #0d1b2b;
+  stroke: var(--dev-cyan);
+}
+
+#top svg g:has(rect[fill="#FFFFFF"]) text[fill="#0A0A0A"] {
+  fill: var(--dev-text);
+}
