@@ -71,7 +71,7 @@ export const HeroSection: React.FC = () => {
             rel="noopener noreferrer"
             className="tw-u-anim inline-flex items-center gap-1"
           >
-            <span>tag-web.is-cool.dev</span>
+            <span>app-tagweb.vercel.app</span>
             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
           </a>
         </div>

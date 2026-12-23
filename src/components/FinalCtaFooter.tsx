@@ -74,7 +74,7 @@ export const FinalCtaFooter: React.FC = () => {
                 rel="noopener noreferrer"
                 className="tw-u-anim inline-flex items-center gap-1.5 py-1 font-mono-code text-sm font-semibold text-[#F5C400]"
               >
-                <span>https://tag-web.is-cool.dev</span>
+                <span>https://app-tagweb.vercel.app</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </div>
